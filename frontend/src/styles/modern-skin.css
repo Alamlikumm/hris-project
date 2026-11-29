@@ -1,0 +1,278 @@
+/*
+ * Tema "Modern" untuk dashboard HRIS.
+ *
+ * Aktif lewat atribut data-skin="modern" pada <html> (lihat ThemeContext).
+ * Aturan di file ini sengaja diletakkan di luar @layer Tailwind supaya
+ * menimpa utility (bg-white, text-gray-800, rounded-xl, dst.) sehingga
+ * seluruh halaman ikut berubah tanpa menyentuh class di tiap komponen.
+ * Mode gelap tetap didukung lewat nilai variabel pada html.dark.
+ */
+
+[data-skin="modern"] {
+  --ui-canvas: #f4f6fc;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f8f9fe;
+  --ui-subtle: #eef1f9;
+  --ui-hover: #f1f4fb;
+  --ui-border: #e3e7f2;
+  --ui-border-strong: #d3d9e8;
+  --ui-ink: #0f172a;
+  --ui-body: #475569;
+  --ui-muted: #7c8798;
+  --ui-primary: #4f46e5;
+  --ui-primary-strong: #4338ca;
+  --ui-primary-soft: #eef0ff;
+  --ui-ring: rgba(79, 70, 229, 0.25);
+  --ui-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 32px -22px rgba(15, 23, 42, 0.32);
+  --ui-shadow-lg: 0 24px 48px -24px rgba(15, 23, 42, 0.35);
+  color-scheme: light;
+}
+
+[data-skin="modern"].dark {
+  --ui-canvas: #070c17;
+  --ui-surface: #101827;
+  --ui-surface-2: #141d2f;
+  --ui-subtle: #1a2337;
+  --ui-hover: #1a2337;
+  --ui-border: rgba(255, 255, 255, 0.08);
+  --ui-border-strong: rgba(255, 255, 255, 0.14);
+  --ui-ink: #f1f5f9;
+  --ui-body: #cbd5e1;
+  --ui-muted: #94a3b8;
+  --ui-primary: #818cf8;
+  --ui-primary-strong: #6366f1;
+  --ui-primary-soft: rgba(129, 140, 248, 0.16);
+  --ui-ring: rgba(129, 140, 248, 0.3);
+  --ui-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 36px -26px rgba(0, 0, 0, 0.8);
+  --ui-shadow-lg: 0 30px 60px -28px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+/* Kanvas & permukaan */
+[data-skin="modern"] body,
+[data-skin="modern"] .bg-gray-50,
+[data-skin="modern"] .bg-gray-100 {
+  background-color: var(--ui-canvas);
+}
+
+[data-skin="modern"] .bg-white {
+  background-color: var(--ui-surface);
+}
+
+[data-skin="modern"] .bg-gray-900 {
+  background-color: var(--ui-canvas);
+}
+
+[data-skin="modern"] thead tr {
+  background-color: var(--ui-surface-2);
+}
+
+[data-skin="modern"] [class*="hover:bg-gray-"]:hover {
+  background-color: var(--ui-hover);
+}
+
+/* Teks */
+[data-skin="modern"] .text-gray-900,
+[data-skin="modern"] .text-gray-800 {
+  color: var(--ui-ink);
+}
+
+[data-skin="modern"] .text-gray-700,
+[data-skin="modern"] .text-gray-600 {
+  color: var(--ui-body);
+}
+
+[data-skin="modern"] .text-gray-500,
+[data-skin="modern"] .text-gray-400 {
+  color: var(--ui-muted);
+}
+
+/* Garis & bayangan */
+[data-skin="modern"] .border-gray-50,
+[data-skin="modern"] .border-gray-100,
+[data-skin="modern"] .border-gray-200,
+[data-skin="modern"] .border-gray-300 {
+  border-color: var(--ui-border);
+}
+
+[data-skin="modern"] .border-gray-600,
+[data-skin="modern"] .border-gray-700 {
+  border-color: var(--ui-border-strong);
+}
+
+[data-skin="modern"] .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+[data-skin="modern"] .divide-gray-700 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ui-border);
+}
+
+[data-skin="modern"] .shadow-sm,
+[data-skin="modern"] .shadow {
+  box-shadow: var(--ui-shadow);
+}
+
+[data-skin="modern"] .shadow-lg,
+[data-skin="modern"] .shadow-xl {
+  box-shadow: var(--ui-shadow-lg);
+}
+
+/* Sudut lebih lembut */
+[data-skin="modern"] .rounded-lg {
+  border-radius: 0.625rem;
+}
+
+[data-skin="modern"] .rounded-xl {
+  border-radius: 0.875rem;
+}
+
+[data-skin="modern"] .rounded-2xl {
+  border-radius: 1.25rem;
+}
+
+/* Aksen utama */
+[data-skin="modern"] .bg-blue-600 {
+  background-color: var(--ui-primary);
+}
+
+[data-skin="modern"] .bg-blue-600:hover {
+  background-color: var(--ui-primary-strong);
+}
+
+[data-skin="modern"] a.bg-blue-600,
+[data-skin="modern"] button.bg-blue-600 {
+  box-shadow: 0 12px 22px -14px rgba(79, 70, 229, 0.9);
+}
+
+[data-skin="modern"] .bg-blue-50,
+[data-skin="modern"] .bg-blue-100 {
+  background-color: var(--ui-primary-soft);
+}
+
+[data-skin="modern"] .bg-indigo-500 {
+  background-color: var(--ui-primary);
+}
+
+[data-skin="modern"] .text-blue-600,
+[data-skin="modern"] .text-blue-700,
+[data-skin="modern"] .text-blue-400,
+[data-skin="modern"] .text-blue-300 {
+  color: var(--ui-primary);
+}
+
+/* Header aplikasi */
+[data-skin="modern"] nav.sticky {
+  background-color: color-mix(in srgb, var(--ui-surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: transparent;
+  box-shadow: 0 1px 0 var(--ui-border);
+}
+
+[data-skin="modern"] footer {
+  border-color: transparent;
+  color: var(--ui-muted);
+}
+
+/* Sidebar gelap */
+[data-skin="modern"] aside {
+  background-image: linear-gradient(180deg, #141d33 0%, #0b1220 55%, #080e19 100%);
+  border-right-color: rgba(255, 255, 255, 0.07);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.02);
+}
+
+[data-skin="modern"] aside > div:first-child {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* !important dipakai khusus sidebar: warna teks di sana ditulis langsung
+   sebagai utility (text-gray-600, text-blue-600, dst.) yang spesifisitasnya
+   lebih tinggi daripada selector turunan, sedangkan sidebar selalu gelap. */
+[data-skin="modern"] aside h1 {
+  color: #ffffff !important;
+  letter-spacing: -0.01em;
+}
+
+[data-skin="modern"] aside a,
+[data-skin="modern"] aside button {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+[data-skin="modern"] aside a svg,
+[data-skin="modern"] aside button svg {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-skin="modern"] aside a[aria-current="page"] {
+  color: #ffffff !important;
+  background-color: rgba(99, 102, 241, 0.85);
+  background-image: linear-gradient(135deg, #6366f1, #4f46e5);
+  box-shadow: 0 14px 26px -16px rgba(79, 70, 229, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+[data-skin="modern"] aside a[aria-current="page"] svg {
+  color: #ffffff !important;
+}
+
+[data-skin="modern"] aside .border-l-2 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Form */
+[data-skin="modern"] input:not([type="checkbox"]):not([type="radio"]),
+[data-skin="modern"] select,
+[data-skin="modern"] textarea {
+  background-color: var(--ui-surface);
+  border-color: var(--ui-border-strong);
+  border-radius: 0.625rem;
+}
+
+[data-skin="modern"] input:not([type="checkbox"]):not([type="radio"]):focus,
+[data-skin="modern"] select:focus,
+[data-skin="modern"] textarea:focus {
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 3px var(--ui-ring);
+  outline: none;
+}
+
+[data-skin="modern"] button:focus-visible,
+[data-skin="modern"] a:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+/* Tipografi judul halaman */
+[data-skin="modern"] main h1 {
+  letter-spacing: -0.02em;
+}
+
+/* Mode gelap: tile pastel dibuat transparan agar tidak menyilaukan */
+[data-skin="modern"].dark .bg-green-100 {
+  background-color: rgba(34, 197, 94, 0.16);
+}
+
+[data-skin="modern"].dark .bg-yellow-100 {
+  background-color: rgba(234, 179, 8, 0.16);
+}
+
+[data-skin="modern"].dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+[data-skin="modern"].dark .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.18);
+}
+
+[data-skin="modern"].dark .text-green-600 {
+  color: #4ade80;
+}
+
+[data-skin="modern"].dark .text-yellow-600 {
+  color: #facc15;
+}
+
+[data-skin="modern"].dark .text-purple-600 {
+  color: #c084fc;
+}
+
+[data-skin="modern"].dark .text-red-600 {
+  color: #f87171;
+}

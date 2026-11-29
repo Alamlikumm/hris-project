@@ -5,6 +5,7 @@ import { useAuthStore } from "../../stores/authStore"
 import { useTheme } from "../../contexts/ThemeContext"
 import Swal from "sweetalert2"
 import NotificationBell from "../ui/NotificationBell"
+import ThemeSwitcher from "../ui/ThemeSwitcher"
 
 interface NavbarProps {
   onToggleSidebar: () => void
@@ -64,6 +65,8 @@ export default function Navbar({ onToggleSidebar }: NavbarProps) {
       </div>
 
       <div className="flex items-center gap-2">
+        <ThemeSwitcher />
+
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={toggleTheme}

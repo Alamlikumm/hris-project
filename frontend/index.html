@@ -10,6 +10,9 @@
       if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) {
         document.documentElement.classList.add("dark")
       }
+      if (localStorage.getItem("hris-skin") === "modern") {
+        document.documentElement.dataset.skin = "modern"
+      }
     </script>
   </head>
   <body>
